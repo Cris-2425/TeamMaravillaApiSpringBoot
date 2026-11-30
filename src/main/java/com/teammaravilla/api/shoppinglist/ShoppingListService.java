@@ -55,7 +55,6 @@ public class ShoppingListService {
         try {
             lists.saveAndFlush(list);
         } catch (DataIntegrityViolationException error) {
-            // Una inserción concurrente con ese UUID no debe revelar a su propietario.
             if (error.getMostSpecificCause() instanceof SQLException sql && sql.getErrorCode() == 1062) {
                 throw notFound();
             }

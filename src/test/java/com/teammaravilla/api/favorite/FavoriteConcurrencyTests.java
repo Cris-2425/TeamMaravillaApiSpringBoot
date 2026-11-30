@@ -26,7 +26,6 @@ class FavoriteConcurrencyTests extends JwtTestSupport {
     void concurrentPutCreatesOnlyOneRelation() throws Exception {
         var transaction = new TransactionTemplate(transactionManager);
         String name = "c" + UUID.randomUUID().toString().replace("-", "").substring(0, 20);
-        // Las dos conexiones necesitan una fixture confirmada; se limpia únicamente este usuario.
         UUID id = transaction.execute(status -> users.saveAndFlush(new User(name, name + "@example.com",
                 "$2a$10$9N8N35BVs5TLqGL3pspAte5OWWA2a2aZIs.EGp7At7txYakFERMue")).getId());
         try (var executor = Executors.newFixedThreadPool(2)) {

@@ -16,7 +16,6 @@ public class FavoriteRepository {
                 Integer.class, userId.toString());
     }
 
-    // El bloqueo vive hasta el commit del servicio y serializa cambios del mismo usuario.
     public boolean lockUser(UUID userId) {
         return !jdbc.queryForList("select id from users where id = ? for update",
                 String.class, userId.toString()).isEmpty();
