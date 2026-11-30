@@ -56,6 +56,10 @@ public class ShoppingList implements Persistable<UUID> {
         this.background = Objects.requireNonNull(background);
     }
 
+    public void touch() {
+        updatedAt = utcNow();
+    }
+
     @PrePersist
     private void initializeTimestamps() {
         createdAt = utcNow();
