@@ -1,13 +1,15 @@
 package com.teammaravilla.api.auth;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.*;
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 
 public record LoginRequest(
-        @NotBlank @Size(min = 3, max = 30) @Pattern(regexp = "[a-z0-9._-]+") String username,
-        @NotBlank @Size(max = 72) String password
+        @NotBlank @Size(min = 3, max = 30) @Pattern(regexp = "[a-z0-9._-]+") @Schema(example = "alumno.dam", description = "Se recorta y normaliza a minúsculas") String username,
+        @NotBlank @Size(max = 72) @Schema(description = "Máximo 72 bytes UTF-8. No se recorta ni normaliza.",
+                accessMode = Schema.AccessMode.WRITE_ONLY, format = "password") String password
 ) {
     public LoginRequest {
         username = username == null ? null : username.strip().toLowerCase(Locale.ROOT);

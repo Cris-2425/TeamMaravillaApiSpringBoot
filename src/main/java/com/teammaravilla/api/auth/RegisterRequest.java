@@ -1,6 +1,7 @@
 package com.teammaravilla.api.auth;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.*;
 
 import java.nio.charset.StandardCharsets;
@@ -10,16 +11,17 @@ public record RegisterRequest(
         @NotBlank
         @Size(min = 3, max = 30)
         @Pattern(regexp = "[a-z0-9._-]+")
-        String username,
+        @Schema(example = "alumno.dam", description = "Se recorta y normaliza a minúsculas") String username,
 
         @NotBlank
         @Email
         @Size(max = 254)
-        String email,
+        @Schema(example = "alumno@example.com") String email,
 
         @NotBlank
         @Size(min = 12, max = 72)
-        String password
+        @Schema(description = "Máximo 72 bytes UTF-8. No se recorta ni normaliza.",
+                accessMode = Schema.AccessMode.WRITE_ONLY, format = "password") String password
 
 ) {
 

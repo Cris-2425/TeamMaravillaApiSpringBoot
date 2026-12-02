@@ -26,6 +26,7 @@ services:
       DB_USERNAME: ${DB_USERNAME:?Define DB_USERNAME in .env}
       DB_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD in .env}
       JWT_SECRET: ${JWT_SECRET:?Define JWT_SECRET in .env}
+      API_DOCS_ENABLED: ${API_DOCS_ENABLED:-false}
       JWT_EXPIRATION: ${JWT_EXPIRATION:-PT15M}
     ports:
       - "${API_BIND_ADDRESS:-127.0.0.1}:${API_PORT:-8080}:8080"
