@@ -34,3 +34,10 @@ build/
 
 # Local environment variables
 set-env.ps1
+
+# Local deployment configuration and backups
+.env
+.env.*
+!.env.example
+*.sql.gz
+backups/
