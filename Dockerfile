@@ -7,6 +7,10 @@ COPY src/ src/
 # Integration tests need a separate MySQL; run them before releasing this image.
 RUN ./mvnw -B -ntp -DskipTests package
 
+# Separate target for MySQL integration tests; not copied into the runtime image.
+FROM build AS test
+ENTRYPOINT ["./mvnw", "-B", "-ntp", "clean", "test"]
+
 FROM eclipse-temurin:21-jre-jammy AS runtime
 RUN groupadd --system --gid 10001 app && useradd --system --uid 10001 --gid app app
 WORKDIR /app
