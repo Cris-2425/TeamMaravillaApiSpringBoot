@@ -72,6 +72,7 @@ git clone https://github.com/Cris-2425/TeamMaravillaApiSpringBoot.git
 
 ```powershell
 cd TeamMaravillaApiSpringBoot
+git checkout V1.0_EntregaFinal
 ```
 
 ### 2. Configurar las variables de entorno
@@ -159,7 +160,7 @@ Los datos se mantienen al recrear los contenedores. No utilizar `docker compose 
 
 ## Integración con Android
 
-El código del cliente se encuentra en [TeamMaravillaApp](https://github.com/Cris-2425/TeamMaravillaApp). Durante el desarrollo de esta segunda iteración se ha utilizado la rama [`integration/spring-boot-auth-catalog`](https://github.com/Cris-2425/TeamMaravillaApp/tree/integration/spring-boot-auth-catalog).
+El cliente Android se encuentra en [TeamMaravillaApp](https://github.com/Cris-2425/TeamMaravillaApp). La versión de entrega de ambos repositorios se identifica con la etiqueta `V1.0_EntregaFinal`.
 
 El emulador Android accede al backend del equipo anfitrión mediante `http://10.0.2.2:8080/`. Si se utiliza otro puerto, debe ajustarse la URL de desarrollo del cliente. No se necesita modificar Android para alternar entre Maven y Docker cuando ambos utilizan el mismo puerto.
 
@@ -386,7 +387,7 @@ No ejecutar las pruebas contra una base de datos con datos de usuarios.
 
 ### Resultados de la validación del 6 de diciembre de 2026
 
-Backend de referencia: `7368ea8a82fca54f7c5e8b088f0ab44a09260206`.
+Revisión utilizada en las pruebas: [`7368ea8`](https://github.com/Cris-2425/TeamMaravillaApiSpringBoot/commit/7368ea8a82fca54f7c5e8b088f0ab44a09260206).
 
 Entorno: Windows, Docker 29.10.1, Docker Compose 5.8.1, Java 21.0.13.1 y MySQL 8.4.13 en contenedores Linux.
 
@@ -410,7 +411,7 @@ Total time: 28.783 s
 
 La comprobación de persistencia se realizó mediante consultas directas a MySQL después de recrear los contenedores, verificando un usuario, una lista, tres productos asociados a la lista y una receta favorita. También se confirmó la conservación del catálogo inicial y que Flyway reconocía la versión 9 sin volver a aplicar las migraciones.
 
-La versión de Flyway utilizada emite una advertencia indicando que MySQL 8.4 es posterior a las versiones que ha validado oficialmente. No se produjeron errores al migrar, arrancar ni ejecutar las 105 pruebas en el entorno indicado. Esta validación no equivale a certificar la compatibilidad con todas las versiones de MySQL ni a un despliegue de producción.
+Flyway muestra una advertencia de compatibilidad con MySQL 8.4. Las nueve migraciones, el arranque de la API y las 105 pruebas se completaron sin errores en MySQL 8.4.13.
 
 ## Estructura del proyecto
 
@@ -447,6 +448,8 @@ La versión de Flyway utilizada emite una advertencia indicando que MySQL 8.4 es
 - Limitación de intentos de autenticación y renovación de sesión.
 - Resolución de conflictos de sincronización entre varios dispositivos.
 
----
+## Autoría
 
-Proyecto académico del módulo de Proyecto de Desarrollo de Aplicaciones Multiplataforma (DAM), IES de Teis. El nombre comercial de la aplicación es MichiCesta; se mantienen los nombres técnicos originales de los repositorios y paquetes para conservar la continuidad del proyecto.
+**Cristian R.** — Desarrollo de la API REST de MichiCesta.
+
+Proyecto del ciclo de Desarrollo de Aplicaciones Multiplataforma (DAM), IES de Teis, curso 2026–2027.
