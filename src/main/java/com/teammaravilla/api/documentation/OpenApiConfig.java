@@ -40,7 +40,6 @@ public class OpenApiConfig {
     @Bean
     OperationCustomizer problemResponses() {
         return (operation, handler) -> {
-            // Even public endpoints reject a supplied malformed Authorization header.
             operation.getResponses().addApiResponse("401", new ApiResponse()
                     .description("Autenticación requerida, credenciales incorrectas o token inválido"));
             operation.getResponses().forEach((code, response) -> {
